@@ -13,7 +13,7 @@ This plugin empowers Claude to act as a **Lead Remotion Motion Graphics Architec
 Claude automatically generates copy-paste ready code for:
 - `src/templateConfig.ts` (with standardized 7-key keyPoints, card metadata, and dynamic audio sources)
 - `src/transcriptData.ts` (with 2-6 words per line, sentence boundaries, natural breath pause splits, and exact script text/casing — no Title Case forced)
-- `src/components/TopicMotionGraphics.tsx` (with unrestricted procedural 3D SVG animations for every visual explanation concept, zero black shadows, zero pill text, centered at `551x441` stage at `topPos = 1245px`)
+- `src/components/TopicMotionGraphics.tsx` (with unrestricted procedural 3D SVG animations for every visual explanation concept, zero black shadows, zero pill text, centered at `551x441` stage at `topPos = 1225px`)
 
 ---
 

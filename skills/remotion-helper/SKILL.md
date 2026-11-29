@@ -183,9 +183,9 @@ keyPoints: [
 
 ---
 
-### 📋 DEMO 2: Multiple-Topics `keyPoints` (Numbered Pattern per Topic + CTA)
+### 📋 DEMO 2: Multiple-Topics `keyPoints` (Numbered Pattern per Topic + Summary Question + CTA)
 
-When the video contains 2 or more topics (e.g. Topic 1, Topic 2, Topic 3), each topic round strictly follows this 5-key sequence, ending with `cta-ending`:
+When the video contains 2 or more topics (e.g. Topic 1, Topic 2, Topic 3), each topic round strictly follows this 5-key sequence, ending with `summary-question` (for the fixed next-topic question) and `cta-ending`:
 
 ```typescript
 keyPoints: [
@@ -322,12 +322,22 @@ keyPoints: [
   },
 
   // ═══════════════════════════════════════════
-  // 🎬 OUTRO / CTA:
+  // 🎬 OUTRO / SUMMARY QUESTION & CTA:
   // ═══════════════════════════════════════════
+  // Fixed Next-Topic Question (❌ NO motion graphics)
+  {
+    id: "summary-question",
+    startTime: 72.00,
+    endTime: 74.00,
+    focusCard: "both",
+    boyPose: "outward",
+    soundEffect: "pop",
+  },
+  // Call To Action (❌ NO motion graphics)
   {
     id: "cta-ending",
-    startTime: 72.00,
-    endTime: 75.00,
+    startTime: 74.00,
+    endTime: 76.50,
     focusCard: "both",
     boyPose: "comment",
     soundEffect: "chime",
@@ -700,6 +710,7 @@ The motion graphics in `TopicMotionGraphics.tsx` **MUST NEVER BE FLAT 2D CARTOON
    - 🚫 **STRICT: NO PILL TEXT / SLIDE TITLES:** Motion graphics ke niche koi bhi pill text, caption box, ya title text mat lagao (`pill: "..."` completely removed).
    - 🎬 **100% PURE VISUAL ILLUSTRATIONS:** Motion graphics card poori tarah pure visual animations, diagrams, aur procedural graphics ke liye dedicated hai. Subtitles pehle se audio ke sath render hote hain, isliye motion graphics me koi bhi redundant pill text nahi chahiye.
    - 📐 **FULL STAGE UTILIZATION:** Kyunki bottom me koi pill text nahi hai, graphics card ki poori height (`STAGE_H = 400`) me vertical center hokar khul ke display honge.
+   - 🪟 **TRANSPARENT STAGE (NO BACKGROUND `<rect>`):** Poore stage par background `<rect>` mat banao — container aur `<svg>` hamesha `background: "transparent"` rahega taaki graphics seedhe `Background.tsx` ke upar float karein.
 
 ---
 
@@ -708,7 +719,7 @@ To prevent any visual overlap with the boy character's bamboo stick, hands, or u
 
 | Property | 9:16 Vertical (1080x1920) | 16:9 Landscape (1920x1080) | 1:1 Square (1080x1080) | Description |
 |---|---|---|---|---|
-| `topPos` | **`1245px`** ⚠️ *(15px top par / higher from 1260px)* | `585px` | `605px` | Positions visual in open lower-middle space, shifted 15px higher towards the top. |
+| `topPos` | **`1225px`** ⚠️ *(20px top par / higher from 1245px)* | `565px` | `585px` | Positions visual in open lower-middle space, shifted 20px higher towards the top. |
 | `cardWidth` | **`551px`** *(+5% bigger from 525px)* | `520px` | `463px` | 5% enlarged width for the graphic stage. |
 | `cardHeight` | **`441px`** *(+5% bigger from 420px)* | `397px` | `364px` | 5% enlarged height for the graphic stage. |
 | `leftPos` (Left Card) | `36px` | `50px` | `40px` | Aligns graphic to left side of screen. |
@@ -938,10 +949,10 @@ export const TopicMotionGraphics: React.FC<TopicMotionGraphicsProps> = ({ point,
   const is16x9 = width > height;
   const isLeft = point.focusCard === "left";
 
-  // ⚠️ STRICT COORDINATES: topPos is 1245px (15px top par / higher from 1260px)
+  // ⚠️ STRICT COORDINATES: topPos is 1225px (20px top par / higher from 1245px)
   const cardWidth = is9x16 ? 551 : is16x9 ? 520 : 463;
   const cardHeight = is9x16 ? 441 : is16x9 ? 397 : 364;
-  const topPos = is9x16 ? 1245 : is16x9 ? 585 : 605;
+  const topPos = is9x16 ? 1225 : is16x9 ? 565 : 585;
 
   let leftPos: string | number = "50%";
   if (isLeft) leftPos = is9x16 ? 36 : is16x9 ? 50 : 40;
