@@ -417,6 +417,7 @@ export const TEMPLATE_CONFIG: TemplateConfig = {
   mainTitleColor: "#000080", // don't change mainTitleColor
   mainTitleSize: 75,
   mainTitleShadowColor: "rgba(255, 255, 255, 1)",
+  mainTitleGlowColor: "#52ACF8", // Background glow color behind mainTitle
   fps: 30,
   durationInSeconds: 53.00, // Exact audio duration
   voiceoverSrc: "voiceover.mp3", // Dynamic audio: "voiceover.mp3" (default) or "voiceover.wav" / custom user format
@@ -426,6 +427,13 @@ export const TEMPLATE_CONFIG: TemplateConfig = {
   subtitleReadingColor: "#ff4d00ff", // don't change subtitleReadingColor
   subtitleReadingShadowColor: "#ffffffff",
   showMotionGraphics: true,
+  bottomBannerAd: [
+    "captrify-pdf-merger",
+    "captrify-crop-pdf",
+    "captrify-flip-pdf",
+    "captrify-html-to-pdf",
+    "captrify-image-to-pdf",
+  ], // Single ID, array of banner IDs from src/banners/, or "none"
 
   // IF MULTIPLE TOPICS:
   topics: [
@@ -739,6 +747,7 @@ import { sp } from "../utils";
 interface TopicMotionGraphicsProps {
   point: KeyPoint;
   fps: number;
+  topOffset?: number;
 }
 
 const DS = {
@@ -894,7 +903,7 @@ const ArtRightAction2: Art = ({ f, t, fps }) => {
   );
 };
 
-export const TopicMotionGraphics: React.FC<TopicMotionGraphicsProps> = ({ point, fps }) => {
+export const TopicMotionGraphics: React.FC<TopicMotionGraphicsProps> = ({ point, fps, topOffset = 0 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const currentTime = frame / fps;
@@ -952,7 +961,7 @@ export const TopicMotionGraphics: React.FC<TopicMotionGraphicsProps> = ({ point,
   // ⚠️ STRICT COORDINATES: topPos is 1225px (20px top par / higher from 1245px)
   const cardWidth = is9x16 ? 551 : is16x9 ? 520 : 463;
   const cardHeight = is9x16 ? 441 : is16x9 ? 397 : 364;
-  const topPos = is9x16 ? 1225 : is16x9 ? 565 : 585;
+  const topPos = (is9x16 ? 1225 : is16x9 ? 565 : 585) + topOffset;
 
   let leftPos: string | number = "50%";
   if (isLeft) leftPos = is9x16 ? 36 : is16x9 ? 50 : 40;
