@@ -427,6 +427,7 @@ export const TEMPLATE_CONFIG: TemplateConfig = {
   subtitleReadingColor: "#ff4d00ff", // don't change subtitleReadingColor
   subtitleReadingShadowColor: "#ffffffff",
   showMotionGraphics: true,
+  showIntroCardVisuals: true, // ON/OFF: true = animated hook visual on intro-left & intro-right cards, false = normal image
   bottomBannerAd: [
     "captrify-pdf-merger",
     "captrify-crop-pdf",
@@ -696,6 +697,13 @@ export const TRANSCRIPT_SEGMENTS: SubtitleSegment[] = [
    - Usi ke sath **3D Acrylic Glass Pill Badge** bhi naye visual text, theme-matched gradient aur pulsing neon dot ke sath instantly switch hoga!
 
 ---
+
+
+### 🪝 INTRO CARD HOOK VISUALS (`IntroCardVisual` inside `TopicMotionGraphics.tsx`)
+- **Exclusive Hook Visual vs Static Image:** Jab `showIntroCardVisuals: true` ho, toh `intro-left` ke dauran **Left Card** mein aur `intro-right` ke dauran **Right Card** mein static image ki jagah ek animated 3D SVG hook visual (`IntroCardVisual`) show hota hai (kabhi dono ek saath nahi!). Baaki scenes me cards apni normal image dikhate hain.
+- **Easy ON/OFF Toggle:** `templateConfig.ts` me `showIntroCardVisuals: true | false` se user kabhi bhi ON/OFF kar sakta hai (`false` hone par normal static image hi dikhegi).
+- **Single-File Architecture:** `IntroCardVisual` ko hamesha `src/components/TopicMotionGraphics.tsx` ke andar hi export karein (`export const IntroCardVisual`), taaki AI 3 files generate karke hi intro visuals aur explanation graphics dono bana sake.
+- **NO Dark Black Background:** `IntroCardVisual` ke background me `#020617` ya `#0F172A` jaise dark black colors **strictly mat use karo** — object ke `card.glowColor` se blend karke bright, luminous studio gradient (`mixHex(glow, "#FFFFFF", ...)`) use karein!
 
 ### 🌟 ULTRA-REALISTIC 3D MOTION GRAPHICS DESIGN SYSTEM
 The motion graphics in `TopicMotionGraphics.tsx` **MUST NEVER BE FLAT 2D CARTOONS**. They must look tangible, ultra-modern, metallic, and photorealistic—like a high-budget Apple, MKBHD, Kurzgesagt, or Vox documentary.
