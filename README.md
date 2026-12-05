@@ -19,12 +19,20 @@ Claude automatically generates copy-paste ready code for:
 
 ## 🚀 How to Install in Claude
 
-### Option A: Upload ZIP (Recommended)
+### Option A: Add GitHub Marketplace (Recommended)
+1. In Claude Desktop / Claude Code, open **Plugins → Add marketplace**.
+2. Enter `bellalhossainmondal/remotion-helper` and click **Sync**.
+3. Or run in Claude Code:
+   ```bash
+   /plugin install remotion-helper --marketplace bellalhossainmondal/remotion-helper
+   ```
+
+### Option B: Upload ZIP
 1. In Claude Desktop / Web, open **Settings → Plugins** (or click **Upload a plugin**).
 2. Drag and drop `remotion-helper.zip` into the upload box.
 3. Click **Upload**.
 
-### Option B: Upload SKILL.md
+### Option C: Upload SKILL.md
 1. In the plugin upload dialog, browse and select `SKILL.md` (or `remotion-helper.skill`).
 2. Click **Upload**.
 

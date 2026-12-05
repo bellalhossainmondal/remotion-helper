@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "tulanify-remotion-marketplace",
+  "version": "1.0.0",
+  "description": "Official plugin marketplace for Tulanify Remotion video pipeline tools.",
+  "owner": {
+    "name": "Bellal Hossain Mondal"
+  },
+  "plugins": [
+    {
+      "name": "remotion-helper",
+      "source": "./",
+      "description": "Universal AI Video Pipeline Assistant for Remotion comparison videos (Scopanify, Spashtify, Tulanify, Janonify). Generates templateConfig.ts, transcriptData.ts, and TopicMotionGraphics.tsx with anti-jitter animations, ground-truth script preservation, and unrestricted procedural 3D motion graphics.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Bellal Hossain Mondal"
+      },
+      "category": "productivity",
+      "keywords": [
+        "remotion",
+        "video",
+        "motion-graphics",
+        "shorts",
+        "reels",
+        "subtitles",
+        "karaoke"
+      ]
+    }
+  ]
+}

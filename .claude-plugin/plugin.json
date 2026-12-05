@@ -4,8 +4,10 @@
   "version": "1.0.0",
   "description": "Universal AI Video Pipeline Assistant for Remotion comparison videos (Scopanify, Spashtify, Tulanify, Janonify). Generates templateConfig.ts, transcriptData.ts, and TopicMotionGraphics.tsx with anti-jitter animations, ground-truth script preservation, and unrestricted procedural 3D motion graphics.",
   "author": {
-    "name": "Tulanify"
+    "name": "Bellal Hossain Mondal"
   },
+  "repository": "https://github.com/bellalhossainmondal/remotion-helper",
+  "license": "MIT",
   "keywords": [
     "remotion",
     "video",
