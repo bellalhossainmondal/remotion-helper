@@ -415,12 +415,12 @@ import { TRANSCRIPT_SEGMENTS } from "./transcriptData";
 export const TEMPLATE_CONFIG: TemplateConfig = {
   mainTitle: "পাৰ্থক্য কি?", // Or topic-appropriate question header
   mainTitleColor: "#000080", // don't change mainTitleColor
-  mainTitleSize: 75,
-  mainTitleShadowColor: "rgba(255, 255, 255, 1)",
+  mainTitleSize: 70, // Default: 70 (use 50 for English version)
+  mainTitleShadowColor: "", // Default: empty string ""
   mainTitleGlowColor: "#52ACF8", // Background glow color behind mainTitle
   fps: 30,
   durationInSeconds: 53.00, // Exact audio duration
-  voiceoverSrc: "voiceover.mp3", // Dynamic audio: "voiceover.mp3" (default) or "voiceover.wav" / custom user format
+  voiceoverSrc: "voiceover.mp3", // Default: "voiceover.mp3" (or exact user audio filename)
   vsImage: "vs.png",
   watermarkImage: "watermark.png",
   showSubtitles: true,
@@ -429,12 +429,8 @@ export const TEMPLATE_CONFIG: TemplateConfig = {
   showMotionGraphics: true,
   showIntroCardVisuals: true, // ON/OFF: true = animated hook visual on intro-left & intro-right cards, false = normal image
   bottomBannerAd: [
-    "captrify-pdf-merger",
-    "captrify-crop-pdf",
-    "captrify-flip-pdf",
-    "captrify-html-to-pdf",
-    "captrify-image-to-pdf",
-  ], // Single ID, array of banner IDs from src/banners/, or "none"
+    "none"
+  ], // Default: ["none"] (or single ID / array of banner IDs from src/banners/)
 
   // IF MULTIPLE TOPICS:
   topics: [
@@ -587,6 +583,10 @@ You must strictly obey these **8 Formatting Commandments** when generating `TRAN
 - **Rule:** User dwara provide kiya gaya **Video Script** hamesha **100% accurate aur ground-truth** hota hai.
 - Isliye `.srt` / `.json` file se **keval time coordinates (start/end timestamps)** extract kiye jayenge.
 - Text content aur har ek word ki spelling **Video Script** ke exact text se replace ki jayegi, taaki `.srt` file ke kisi bhi spelling mistake ka video subtitles par asar na ho.
+
+#### 9. ⏭️ Skip `intro-left` & `intro-right` Subtitles (Start from `intro-question`):
+- `TRANSCRIPT_SEGMENTS` me **`intro-left`** aur **`intro-right`** (aur multi-topic me `intro-left-N` / `intro-right-N`) wale intro lines ke subtitles **include nahi karne hain**.
+- Subtitles hamesha **`intro-question`** (e.g., *"What's the difference?"* / *"পাৰ্থক্যটো ক'ত?"* / *"পার্থক্য কী?"* / *"अंतर क्या है?"*) se **direct start** karne hain.
 
 ---
 
