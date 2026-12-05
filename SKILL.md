@@ -71,12 +71,13 @@ Speech-to-text (Whisper AI ya automated tools) dwara generate kiye gaye `.srt` y
    - `rightCard.id` is **ALWAYS `"right"`** (never `"right-card"`, `"software"`, etc.)
    - The engine strictly uses `"left"` and `"right"` to calculate layout, glow focus, and 3D positioning.
 
-6. **Voiceover Audio Source (`voiceoverSrc`) Matching Rules:**
-   - User ne jo bhi audio file upload ya specify ki hai, uska exact filename aur extension `voiceoverSrc` me set karo:
-     - **Agar user ne `.mp3` diya:** `voiceoverSrc: "voiceover.mp3"` (ya user ka provided `.mp3` filename).
-     - **Agar user ne `.wav` diya:** `voiceoverSrc: "voiceover.wav"` (ya user ka provided `.wav` filename).
-     - **Agar user ne koi aur audio format diya (e.g. `.m4a`, `.aac`, `.ogg`, `.flac`):** Us format ke according set karo (e.g. `voiceoverSrc: "voiceover.m4a"`).
-     - **Default Fallback:** Agar user ne koi format specify nahi kiya, to **default always `"voiceover.mp3"`** set karo.
+6. **Voiceover Audio Source (`voiceoverSrc`) Naming Rules:**
+   - Base name **hamesha `"voiceover"`** hi rahega — user ke uploaded audio file ka original naam use **nahi** karna hai.
+   - Sirf user ke uploaded audio file ka **extension** lekar `voiceover.<ext>` set karo:
+     - **Agar user ne `.mp3` diya** (chahe naam `abc.mp3` ho): `voiceoverSrc: "voiceover.mp3"`
+     - **Agar user ne `.wav` diya** (chahe naam `xyz.wav` ho): `voiceoverSrc: "voiceover.wav"`
+     - **Agar user ne koi aur format diya (`.m4a`, `.aac`, `.ogg`, `.flac`):** `voiceoverSrc: "voiceover.m4a"`, `"voiceover.aac"`, `"voiceover.ogg"`, `"voiceover.flac"`
+     - **Default Fallback:** Agar user ne koi audio format specify nahi kiya, to **default always `"voiceover.mp3"`** set karo.
 
 ---
 
@@ -420,7 +421,7 @@ export const TEMPLATE_CONFIG: TemplateConfig = {
   mainTitleGlowColor: "#52ACF8", // Background glow color behind mainTitle
   fps: 30,
   durationInSeconds: 53.00, // Exact audio duration
-  voiceoverSrc: "voiceover.mp3", // Default: "voiceover.mp3" (or exact user audio filename)
+  voiceoverSrc: "voiceover.mp3", // Always "voiceover.<uploaded_ext>" (default: "voiceover.mp3")
   vsImage: "vs.png",
   watermarkImage: "watermark.png",
   showSubtitles: true,
@@ -704,6 +705,14 @@ export const TRANSCRIPT_SEGMENTS: SubtitleSegment[] = [
 - **Easy ON/OFF Toggle:** `templateConfig.ts` me `showIntroCardVisuals: true | false` se user kabhi bhi ON/OFF kar sakta hai (`false` hone par normal static image hi dikhegi).
 - **Single-File Architecture:** `IntroCardVisual` ko hamesha `src/components/TopicMotionGraphics.tsx` ke andar hi export karein (`export const IntroCardVisual`), taaki AI 3 files generate karke hi intro visuals aur explanation graphics dono bana sake.
 - **NO Dark Black Background:** `IntroCardVisual` ke background me `#020617` ya `#0F172A` jaise dark black colors **strictly mat use karo** — object ke `card.glowColor` se blend karke bright, luminous studio gradient (`mixHex(glow, "#FFFFFF", ...)`) use karein!
+- **STRICT `IntroCardVisual` Props & Safe `mixHex` Contract (CRITICAL — prevents `Cannot read properties of undefined (reading 'replace')`):**
+  - `ComparisonCards.tsx` calls `<IntroCardVisual side="left" card={leftCard} pointStartTime={activePointStartTime ?? 0} />` (it passes `card`, **NOT** top-level `glowColor`).
+  - Therefore `IntroCardVisual` **MUST** accept `{ side?: "left" | "right"; card?: { id?: string; glowColor?: string }; glowColor?: string; pointStartTime?: number; startFrame?: number }` and resolve:
+    - `const resolvedSide = side ?? (card?.id === "right" ? "right" : "left");`
+    - `const resolvedGlow = glowColor ?? card?.glowColor ?? (resolvedSide === "left" ? "#F59E0B" : "#10B981");`
+    - `const start = startFrame ?? Math.round((pointStartTime ?? 0) * fps);`
+  - **`mixHex` Safe Guard:** `mixHex` helper me `h` ko hamesha `undefined`/empty-safe rakho (`const raw = h && h.trim().startsWith("#") ? h.trim().slice(1) : "38BDF8";`) taaki `.replace()` ya `.slice()` kabhi crash na kare.
+  - **Responsive Center Alignment:** `IntroCardVisual` SVG me hamesha `width="100%" height="100%"` (`viewBox="0 0 400 400"`, `preserveAspectRatio="xMidYMid slice"`) use karo — kabhi fixed `width={500}` / `height={400}` mat rakho, aur character ko center me fit rakho taaki card me full picture bina crop hue dikhe.
 
 ### 🌟 ULTRA-REALISTIC 3D MOTION GRAPHICS DESIGN SYSTEM
 The motion graphics in `TopicMotionGraphics.tsx` **MUST NEVER BE FLAT 2D CARTOONS**. They must look tangible, ultra-modern, metallic, and photorealistic—like a high-budget Apple, MKBHD, Kurzgesagt, or Vox documentary.
