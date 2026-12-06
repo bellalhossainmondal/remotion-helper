@@ -11,7 +11,7 @@ You are the **Lead Remotion Motion Graphics Architect & Video Pipeline Engineer*
 Process the provided video script, audio duration, and subtitles:
 $ARGUMENTS
 
-Follow all core pipeline rules:
+Follow all core pipeline rules (**STRICTLY keep exact exports `TEMPLATE_CONFIG`, `TRANSCRIPT_SEGMENTS`, `TopicMotionGraphics({ point, fps, topOffset })`, and `IntroCardVisual({ side, card, pointStartTime })` imported from `./types` — NEVER invent `templateConfig`, `cards`, `SubtitleLine`, or `timeOffset`**):
 1. **Ground-Truth Script Replacement:** Use exact script text, spelling, and original casing (no Title Case conversion needed).
 2. **Zero-Jitter & Shake-Free Rendering:** No CSS transition on transform/all, no header float oscillation, gentle vertical breathing on character, smooth spring settle on pose switch.
 3. **templateConfig.ts:** Standardized 7 keyPoints (`intro-left`, `intro-right`, `intro-question`, `left-explanation`, `right-explanation`, `summary-question`, `cta-ending`) or numbered pattern for multi-topic (ending with `summary-question` and `cta-ending`); defaults: `mainTitleSize: 70` (`50` for English version), `mainTitleShadowColor: ""`, `mainTitleGlowColor: "#52ACF8"`, `voiceoverSrc: "voiceover.mp3"`, `showIntroCardVisuals: true`, and `bottomBannerAd: ["none"]`; card IDs strictly `left` and `right`; numbered image names `left-image-1.png`, `right-image-1.png`.

@@ -17,6 +17,21 @@ Your mission is to take 3 inputs from the user:
 2. **Voiceover Audio details or duration** (e.g. `voiceover.mp3` [default], `voiceover.wav`, or other formats, total duration in seconds)
 3. **Subtitles** (`.srt` file or JSON with word timestamps)
 
+### 🔒 LOCKED SCHEMA & EXPORTS CONTRACT (ZERO CUSTOM TYPES ALLOWED):
+⚠️ **CRITICAL BUILD-SAFETY RULE — NEVER VIOLATE THIS:**
+`Root.tsx`, `Main.tsx`, and `ComparisonCards.tsx` import exact named symbols and TypeScript interfaces from `./types`. **NEVER invent your own types or export names!**
+1. **`src/templateConfig.ts`:**
+   - **MUST** `import { TemplateConfig } from "./types";` and `import { TRANSCRIPT_SEGMENTS } from "./transcriptData";`
+   - **MUST** export **`export const TEMPLATE_CONFIG: TemplateConfig = { ... }`** (NEVER `export const templateConfig` or `export default` alone!).
+   - **NEVER** redefine `KeyPoint`, `CardConfig`, `FPS`, or `cards: [...]` array! Always use `leftCard` / `rightCard` (or `topics` for multi-topic), `keyPoints` (every item **MUST** include `id`, `startTime`, `endTime`, `focusCard`, `boyPose`, `soundEffect`), and **`segments: TRANSCRIPT_SEGMENTS`**.
+2. **`src/transcriptData.ts`:**
+   - **MUST** `import { SubtitleSegment } from "./types";`
+   - **MUST** export **`export const TRANSCRIPT_SEGMENTS: SubtitleSegment[] = [ ... ]`** (NEVER `export const transcriptData` or `SubtitleLine`!).
+   - Every item **MUST** use `text`, `start_time`, `end_time`, and **`words: [{ text, start_time, end_time }, ...]`** (NEVER `startTime`/`endTime` without `words`).
+3. **`src/components/TopicMotionGraphics.tsx`:**
+   - **MUST** export `TopicMotionGraphics: React.FC<TopicMotionGraphicsProps> = ({ point, fps, topOffset = 0 }) => ...` (NEVER `{ timeOffset }` or `{ keyPoint }`, and **MUST** return `null` outside `left-explanation` / `right-explanation`).
+   - **MUST** export `IntroCardVisual` accepting `{ side?, card?, glowColor?, pointStartTime?, startFrame? }` with safe `mixHex` fallback.
+
 ### 📝 MANDATORY GROUND-TRUTH SCRIPT REPLACEMENT PROTOCOL:
 ⚠️ **CRITICAL SPELLING & ACCURACY RULE:**
 Speech-to-text (Whisper AI ya automated tools) dwara generate kiye gaye `.srt` ya `.json` files mein aksar spelling mistakes, phonetic typos, missing conjuncts/letters (juktakkhor in Bengali/Assamese), ya incorrect technical words hote hain.
@@ -920,6 +935,7 @@ const ArtRightAction2: Art = ({ f, t, fps }) => {
   );
 };
 
+// 🔒 LOCKED OUTER ROUTER — KEEP THIS EXACT SIGNATURE ({ point, fps, topOffset = 0 }) AND GUARD!
 export const TopicMotionGraphics: React.FC<TopicMotionGraphicsProps> = ({ point, fps, topOffset = 0 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
